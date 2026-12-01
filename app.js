@@ -112,7 +112,7 @@
     if (runMode !== "manual") {
       const span = document.createElement("span");
       span.className = "ctrl-hint";
-      span.textContent = runMode === "bot4" ? "Автопилот на скорости ×4" : "Автопилот на скорости ×1";
+      span.textContent = runMode === "bot4" ? "Играет бот в 4 раза быстрее" : "Играет бот";
       elControlsStrip.appendChild(span);
       return;
     }
@@ -292,7 +292,7 @@
     });
 
     chartCtx.clearRect(0, 0, CHART_W, CHART_H);
-    chartCtx.fillStyle = "#0b0d14";
+    chartCtx.fillStyle = "#faf8f3";
     chartCtx.fillRect(0, 0, CHART_W, CHART_H);
 
     const padL = 44;
@@ -303,9 +303,9 @@
     const plotH = CHART_H - padT - padB;
 
     // Quiet horizontal grid lines
-    chartCtx.strokeStyle = "rgba(238, 240, 245, 0.06)";
+    chartCtx.strokeStyle = "rgba(31, 27, 22, 0.08)";
     chartCtx.lineWidth = 1;
-    chartCtx.fillStyle = "#9098ad";
+    chartCtx.fillStyle = "#766d61";
     chartCtx.font = "11px IBM Plex Mono, monospace";
     const stepsY = 4;
     for (let i = 0; i <= stepsY; i++) {
@@ -326,7 +326,7 @@
 
       for (let gi = 0; gi < count; gi++) {
         const gx = padL + gi * groupW + groupW / 2;
-        chartCtx.fillStyle = "#9098ad";
+        chartCtx.fillStyle = "#766d61";
         chartCtx.textAlign = "center";
         chartCtx.fillText(spec.labels[gi], gx, CHART_H - 8);
         chartCtx.textAlign = "left";
@@ -347,7 +347,7 @@
     for (let xi = 0; xi < xLabels.length; xi++) {
       const rx = xLabels.length > 1 ? xi / (xLabels.length - 1) : 0;
       const lx = padL + rx * plotW;
-      chartCtx.fillStyle = "#9098ad";
+      chartCtx.fillStyle = "#766d61";
       chartCtx.textAlign = xi === xLabels.length - 1 ? "right" : (xi === 0 ? "left" : "center");
       chartCtx.fillText(xLabels[xi], lx, CHART_H - 8);
     }
@@ -357,7 +357,7 @@
       if (!s.data || s.data.length === 0) return;
       chartCtx.save();
       chartCtx.strokeStyle = s.color;
-      chartCtx.lineWidth = 2;
+      chartCtx.lineWidth = 2.4;
       if (s.dashed) chartCtx.setLineDash([6, 4]);
       chartCtx.beginPath();
       for (let i = 0; i < s.data.length; i++) {

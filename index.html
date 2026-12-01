@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Стенд баланса — 2D-лаборатория для геймдизайнеров</title>
+  <title>Тренажер баланса — 2D-песочница</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -12,7 +12,7 @@
       <div class="topbar-inner">
         <div class="brand">
           <span class="brand-mark" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 3v18"/>
               <path d="M4 7h16"/>
               <path d="M7 7l-3 7h6l-3-7z"/>
@@ -21,14 +21,14 @@
             </svg>
           </span>
           <div class="brand-text">
-            <span class="brand-name">Стенд баланса</span>
-            <span class="brand-sub">Лаборатория правил и цифр</span>
+            <span class="brand-name">Тренажер баланса</span>
+            <span class="brand-sub">Крути цифры и смотри, что сломается</span>
           </div>
         </div>
 
-        <nav class="scenario-tabs" role="tablist" aria-label="Сценарии симуляции">
+        <nav class="scenario-tabs" role="tablist" aria-label="Игры тренажера">
           <button type="button" class="tab-btn active" data-sim="moto" role="tab" aria-selected="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="5.5" cy="17.5" r="3.5"/>
               <circle cx="18.5" cy="17.5" r="3.5"/>
               <path d="M15 6h2l3 7.5"/>
@@ -38,7 +38,7 @@
             <span>Мототриал</span>
           </button>
           <button type="button" class="tab-btn" data-sim="arena" role="tab" aria-selected="false">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="8"/>
               <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
               <circle cx="12" cy="12" r="2"/>
@@ -46,16 +46,16 @@
             <span>Арена волн</span>
           </button>
           <button type="button" class="tab-btn" data-sim="runner" role="tab" aria-selected="false">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 19h16"/>
               <path d="M14 5a1.5 1.5 0 1 0 0 .01"/>
               <path d="M9 16l3-5 3 2 2 3"/>
               <path d="M12 11l-3-2-2 3"/>
             </svg>
-            <span>Коридор скорости</span>
+            <span>Бегун</span>
           </button>
           <button type="button" class="tab-btn" data-sim="prng" role="tab" aria-selected="false">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <rect x="4" y="4" width="16" height="16" rx="3"/>
               <circle cx="9" cy="9" r="1"/>
               <circle cx="15" cy="9" r="1"/>
@@ -63,18 +63,18 @@
               <circle cx="9" cy="15" r="1"/>
               <circle cx="15" cy="15" r="1"/>
             </svg>
-            <span>Дуэль случая</span>
+            <span>Дуэль удачи</span>
           </button>
         </nav>
 
         <div class="topbar-actions">
-          <div class="mode-switch" role="group" aria-label="Режим управления">
-            <button type="button" class="mode-btn active" data-mode="manual">Сам за рулем</button>
-            <button type="button" class="mode-btn" data-mode="bot1">Авто-бот ×1</button>
-            <button type="button" class="mode-btn" data-mode="bot4">Авто-бот ×4</button>
+          <div class="mode-switch" role="group" aria-label="Кто играет">
+            <button type="button" class="mode-btn active" data-mode="manual">Играю сам</button>
+            <button type="button" class="mode-btn" data-mode="bot1">Бот ×1</button>
+            <button type="button" class="mode-btn" data-mode="bot4">Бот ×4</button>
           </div>
-          <button type="button" class="btn-secondary" id="btn-reset" title="Перезапустить сцену (R)">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" class="btn-secondary" id="btn-reset" title="Начать заново (R)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
               <path d="M3 3v5h5"/>
             </svg>
@@ -90,41 +90,41 @@
         <div class="stage-card">
           <div class="stage-bar">
             <div class="stage-heading">
-              <h1 class="sim-title" id="sim-title">Мототриал: топливо и окно ошибки</h1>
-              <p class="sim-subtitle" id="sim-subtitle">Доедь до 1200 м, управляя газом и наклоном байка</p>
+              <h1 class="sim-title" id="sim-title">Мототриал по каньону</h1>
+              <p class="sim-subtitle" id="sim-subtitle">Доберитесь до финиша на 1200 м, пока не кончился бензин</p>
             </div>
             <div class="controls-strip" id="controls-strip"></div>
           </div>
 
           <div class="canvas-frame">
             <canvas id="sim-canvas" width="880" height="380"></canvas>
-            <div class="touch-controls" id="touch-controls" aria-label="Экранные кнопки управления"></div>
+            <div class="touch-controls" id="touch-controls" aria-label="Кнопки управления"></div>
           </div>
         </div>
 
         <div class="metrics-row" id="metrics-row">
           <div class="stat-card">
-            <span class="stat-label" id="stat-0-label">Метрика</span>
+            <span class="stat-label" id="stat-0-label">Показатель</span>
             <span class="stat-value" id="stat-0-val">0</span>
-            <span class="stat-ref" id="stat-0-ref">норма</span>
+            <span class="stat-ref" id="stat-0-ref">ориентир</span>
           </div>
           <div class="stat-card">
-            <span class="stat-label" id="stat-1-label">Метрика</span>
+            <span class="stat-label" id="stat-1-label">Показатель</span>
             <span class="stat-value" id="stat-1-val">0</span>
-            <span class="stat-ref" id="stat-1-ref">норма</span>
+            <span class="stat-ref" id="stat-1-ref">ориентир</span>
           </div>
           <div class="stat-card">
-            <span class="stat-label" id="stat-2-label">Метрика</span>
+            <span class="stat-label" id="stat-2-label">Показатель</span>
             <span class="stat-value" id="stat-2-val">0</span>
-            <span class="stat-ref" id="stat-2-ref">норма</span>
+            <span class="stat-ref" id="stat-2-ref">ориентир</span>
           </div>
         </div>
 
         <div class="chart-card">
           <div class="chart-head">
             <div>
-              <h2 class="chart-title" id="chart-title">Телеметрия заезда</h2>
-              <p class="chart-sub" id="chart-sub">Сопоставление параметров и поведения системы</p>
+              <h2 class="chart-title" id="chart-title">Как идет заезд</h2>
+              <p class="chart-sub" id="chart-sub">Бензин и накал по пути к финишу</p>
             </div>
             <div class="chart-legend" id="chart-legend"></div>
           </div>
@@ -136,15 +136,15 @@
         <div class="panel-card">
           <div class="panel-section">
             <div class="section-head">
-              <span class="section-title">Быстрые сценарии поломок</span>
+              <span class="section-title">Готовые поломки</span>
             </div>
             <div class="presets-grid" id="presets-grid"></div>
           </div>
 
           <div class="panel-section">
             <div class="section-head">
-              <span class="section-title">Параметры баланса</span>
-              <button type="button" class="text-btn" id="btn-norm">Вернуть норму</button>
+              <span class="section-title">Настройки игры</span>
+              <button type="button" class="text-btn" id="btn-norm">Сбросить</button>
             </div>
             <div class="controls-list" id="sliders-list"></div>
           </div>
@@ -152,18 +152,18 @@
           <div class="diagnosis-box" id="diagnosis-box">
             <span class="diag-dot" aria-hidden="true"></span>
             <div class="diag-body">
-              <div class="diag-title" id="diag-title">Состояние системы</div>
-              <p class="diag-text" id="diag-text">Параметры находятся в рабочем диапазоне.</p>
+              <div class="diag-title" id="diag-title">Все в порядке</div>
+              <p class="diag-text" id="diag-text">Цифры не ломают игру.</p>
             </div>
           </div>
 
           <div class="panel-section mission-box">
             <div class="section-head">
-              <span class="section-title">Задача для проверки</span>
+              <span class="section-title">Попробуйте настроить</span>
             </div>
             <p class="mission-text" id="mission-text"></p>
             <div class="mission-actions">
-              <button type="button" class="btn-primary" id="btn-verify">Проверить 200 прогонов</button>
+              <button type="button" class="btn-primary" id="btn-verify">Прогнать 200 раз</button>
             </div>
             <div class="verify-result" id="verify-result" hidden></div>
           </div>
